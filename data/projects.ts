@@ -1,236 +1,341 @@
 export type ProjectTier = "flagship" | "supporting" | "experiment";
-
-export type Project = {
-  slug: string;
-  title: string;
-  eyebrow: string;
-  tier: ProjectTier;
-  featured?: boolean;
-  problem: string;
-  approach: string;
-  architecture: string;
-  impact: string;
-  technologies: string[];
-  status?: string;
-  href?: string;
-  linkLabel?: string;
-  accent: "lime" | "cyan" | "violet" | "amber" | "rose";
-};
-
+export type Project = { slug:string; title:string; eyebrow:string; tier:ProjectTier; featured?:boolean; problem:string; approach:string; architecture:string; impact:string; technologies:string[]; status?:string; href?:string; linkLabel?:string; accent:"lime"|"cyan"|"violet"|"amber"|"rose"; tr:{eyebrow:string;problem:string;approach:string;architecture:string;impact:string;status:string} };
 export const projects: Project[] = [
   {
-    slug: "edutarget",
-    title: "EduTarget",
-    eyebrow: "Education Decision Intelligence",
-    tier: "flagship",
-    featured: true,
-    problem:
-      "Schools often discover declining performance after the window for meaningful intervention has already narrowed.",
-    approach:
-      "A decision-support SaaS that combines student risk scoring, target-achievement probability, trend tracking, parent reporting, and teacher action recommendations.",
-    architecture:
-      "A React product surface backed by FastAPI services, PostgreSQL, containerized deployment, and machine-learning scoring pipelines.",
-    impact:
-      "Helps institutions identify at-risk students earlier and turn assessment data into coordinated action.",
-    technologies: ["FastAPI", "PostgreSQL", "React", "Docker", "Machine Learning"],
-    status: "Actively developed SaaS",
-    href: "https://www.edutarget.com.tr",
-    linkLabel: "Visit EduTarget",
-    accent: "lime"
+    "slug": "inktoear",
+    "title": "InkToEar",
+    "tier": "flagship",
+    "featured": true,
+    "eyebrow": "AI reading & listening",
+    "status": "iOS submission",
+    "problem": "Language barriers and fragmented reading workflows make it difficult to consume long-form content.",
+    "approach": "A mobile experience for importing, reading, translating and listening to content in Turkish.",
+    "architecture": "Content import → text processing → translation → audio generation → mobile playback",
+    "impact": "An integrated reading and listening workflow; App Store approval is not yet confirmed.",
+    "technologies": [
+      "React Native",
+      "Expo",
+      "FastAPI",
+      "LLM",
+      "TTS"
+    ],
+    "accent": "cyan",
+    "tr": {
+      "eyebrow": "Yapay zeka ile okuma ve dinleme",
+      "status": "iOS incelemesine gönderildi",
+      "problem": "Dil engelleri ve parçalı okuma süreçleri uzun içeriklere erişimi zorlaştırıyor.",
+      "approach": "İçerikleri içe aktarma, okuma, Türkçeye çevirme ve dinleme için mobil deneyim.",
+      "architecture": "İçerik aktarımı → metin işleme → çeviri → ses üretimi → mobil oynatma",
+      "impact": "Bütünleşik okuma ve dinleme akışı; App Store onayı henüz doğrulanmadı."
+    }
   },
   {
-    slug: "decisioncore-ai",
-    title: "DecisionCore AI",
-    eyebrow: "Organizational Decision Memory",
-    tier: "flagship",
-    featured: true,
-    problem:
-      "Organizations make recurring decisions without consistently retaining the reasoning, risks, and outcomes that should improve the next decision.",
-    approach:
-      "A memory-driven intelligence platform built around decision cards, risk identification, human approvals, persistent context, and reusable organizational knowledge.",
-    architecture:
-      "LangGraph orchestrates multi-phase decision workflows across FastAPI services, PostgreSQL memory, LLM reasoning, and a React workspace.",
-    impact:
-      "Creates a structured learning loop between past decisions and future choices while preserving human control.",
-    technologies: ["LangGraph", "FastAPI", "PostgreSQL", "React", "LLMs"],
-    status: "Advanced multi-phase prototype",
-    accent: "violet"
+    "slug": "edutarget",
+    "title": "EduTarget",
+    "tier": "flagship",
+    "featured": true,
+    "eyebrow": "Education decision intelligence",
+    "status": "Live SaaS",
+    "problem": "Institutions need to recognize declining student performance before intervention opportunities disappear.",
+    "approach": "A decision-support SaaS combining assessment trends, risk signals, target tracking and reporting.",
+    "architecture": "Assessment data → scoring pipelines → API → dashboards and reports",
+    "impact": "Designed to help educators prioritize students and coordinate interventions.",
+    "technologies": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Machine Learning"
+    ],
+    "accent": "lime",
+    "href": "https://www.edutarget.com.tr",
+    "linkLabel": "Visit product",
+    "tr": {
+      "eyebrow": "Eğitim karar destek sistemi",
+      "status": "Yayında",
+      "problem": "Kurumların öğrenci performansındaki gerilemeyi erken fark etmesi gerekir.",
+      "approach": "Deneme trendleri, risk sinyalleri, hedef takibi ve raporlamayı birleştiren SaaS.",
+      "architecture": "Deneme verisi → skorlama → API → dashboard ve raporlar",
+      "impact": "Eğitimcilerin öğrencileri önceliklendirmesine ve aksiyonları koordine etmesine yardımcı olmak üzere tasarlandı."
+    }
   },
   {
-    slug: "spare-parts-recommendation",
-    title: "Spare Parts Recommendation System",
-    eyebrow: "Service Operations ML",
-    tier: "flagship",
-    featured: true,
-    problem:
-      "Service agents lose time and accuracy when translating incomplete failure descriptions into the correct replacement part.",
-    approach:
-      "Built and compared gradient-boosting and language-model approaches to rank likely spare parts from service context.",
-    architecture:
-      "A supervised recommendation pipeline combining structured service features, text representations, model comparison, and Top-3 ranked outputs.",
-    impact:
-      "Shortens part identification and gives service operations a practical shortlist instead of a single brittle prediction.",
-    technologies: ["LightGBM", "XGBoost", "BERT", "Python", "Recommendation Systems"],
-    status: "Applied machine-learning system",
-    accent: "cyan"
+    "slug": "bo-football-intelligence",
+    "title": "BO Football Intelligence",
+    "tier": "flagship",
+    "featured": true,
+    "eyebrow": "Statistical sports modeling",
+    "status": "Research & development",
+    "problem": "Match outcomes are noisy and raw recent results can obscure underlying team strength.",
+    "approach": "A probabilistic football intelligence core using dynamic team strength, opponent-adjusted signals and chronological evaluation.",
+    "architecture": "Historical fixtures → feature engineering → probabilistic models → walk-forward evaluation",
+    "impact": "Focuses on calibrated probabilities, not claims of guaranteed outcomes.",
+    "technologies": [
+      "Python",
+      "Poisson",
+      "Elo",
+      "CatBoost",
+      "LightGBM"
+    ],
+    "accent": "lime",
+    "tr": {
+      "eyebrow": "İstatistiksel spor modelleme",
+      "status": "Araştırma ve geliştirme",
+      "problem": "Maç sonuçları gürültülüdür; son sonuçlar takımın gerçek gücünü maskeleyebilir.",
+      "approach": "Dinamik takım gücü, rakibe göre düzeltilmiş sinyaller ve zamansal değerlendirme kullanan olasılıksal futbol analitiği çekirdeği.",
+      "architecture": "Geçmiş maçlar → özellik üretimi → olasılıksal modeller → zamansal değerlendirme",
+      "impact": "Garantili sonuç iddiaları yerine kalibre edilmiş olasılıklara odaklanır."
+    }
   },
   {
-    slug: "customer-service-copilot",
-    title: "Customer Service Intelligence Copilot",
-    eyebrow: "Natural-Language Analytics",
-    tier: "flagship",
-    featured: true,
-    problem:
-      "Large customer-service datasets remain inaccessible to business users who cannot translate operational questions into database queries.",
-    approach:
-      "An AI copilot that converts natural-language questions into database analysis and returns understandable, decision-ready findings.",
-    architecture:
-      "An LLM-based Text-to-SQL layer works against SQLite data, with query execution, response synthesis, and a Streamlit interface.",
-    impact:
-      "Lets business teams explore service performance without waiting for every question to enter an analyst queue.",
-    technologies: ["Text-to-SQL", "LLMs", "SQLite", "Streamlit", "Python"],
-    status: "Business intelligence copilot",
-    accent: "amber"
+    "slug": "ai-audio-series",
+    "title": "AI Audio Series",
+    "tier": "flagship",
+    "featured": true,
+    "eyebrow": "Generative audio production",
+    "status": "In development",
+    "problem": "Producing serialized audio fiction requires continuity across scripts, voices and episodes.",
+    "approach": "An independent audio-fiction product with a structured production pipeline and mobile listening experience.",
+    "architecture": "Story development → structured scripts → voice and audio processing → episode delivery",
+    "impact": "Aims to support repeatable, editorially reviewed audio production; not yet launched.",
+    "technologies": [
+      "Generative AI",
+      "FastAPI",
+      "FFmpeg",
+      "React Native",
+      "Expo"
+    ],
+    "accent": "rose",
+    "tr": {
+      "eyebrow": "Üretken yapay zeka ile sesli içerik",
+      "status": "Geliştirme aşamasında",
+      "problem": "Sesli diziler senaryo, ses ve bölümler arasında tutarlılık gerektirir.",
+      "approach": "Yapılandırılmış üretim hattı ve mobil dinleme deneyimine sahip bağımsız sesli kurgu ürünü.",
+      "architecture": "Hikaye geliştirme → yapılandırılmış senaryo → ses işleme → bölüm sunumu",
+      "impact": "Tekrarlanabilir ve editoryal olarak denetlenen ses üretimini hedefler; henüz yayında değil."
+    }
   },
   {
-    slug: "transcraft",
-    title: "TransCraft",
-    eyebrow: "Translation Intelligence",
-    tier: "supporting",
-    featured: true,
-    problem:
-      "Long-form AI translation loses terminology, narrative continuity, and style across chunks—and superficial quality scores can hide those failures.",
-    approach:
-      "A multi-agent translation system with scoped memory, strategy planning, terminology controls, iterative critique, human review, and evaluation harnesses.",
-    architecture:
-      "LangGraph coordinates specialized agents, FastAPI and Streamlit expose the system, while Langfuse, MLflow, and pytest support traceability and evaluation.",
-    impact:
-      "Turns document translation into an inspectable, resumable workflow designed for editorial quality rather than one-shot generation.",
-    technologies: ["LangGraph", "FastAPI", "Streamlit", "Langfuse", "MLflow"],
-    status: "Active research and engineering system",
-    href: "https://github.com/Iberkayo/TransCraFT",
-    linkLabel: "View repository",
-    accent: "rose"
+    "slug": "service-call-intelligence",
+    "title": "Service Call Intelligence",
+    "tier": "supporting",
+    "featured": false,
+    "eyebrow": "Service triage & classification",
+    "status": "Applied ML research",
+    "problem": "Service requests need to be assessed despite incomplete and noisy descriptions.",
+    "approach": "Classification and confidence-aware decision support to distinguish information needs from potential technical faults.",
+    "architecture": "Service context → leakage-aware features → classification → threshold evaluation",
+    "impact": "Designed to support safer prioritization without replacing human judgment.",
+    "technologies": [
+      "Python",
+      "CatBoost",
+      "Classification",
+      "Calibration"
+    ],
+    "accent": "cyan",
+    "tr": {
+      "eyebrow": "Servis yönlendirme ve sınıflandırma",
+      "status": "Uygulamalı ML araştırması",
+      "problem": "Eksik ve gürültülü açıklamalara rağmen servis talepleri değerlendirilmeli.",
+      "approach": "Bilgilendirme ihtiyacını olası teknik arızadan ayırmaya yönelik sınıflandırma ve güven odaklı karar desteği.",
+      "architecture": "Servis bağlamı → sızıntı kontrollü özellikler → sınıflandırma → eşik değerlendirmesi",
+      "impact": "İnsan kararının yerini almadan daha güvenli önceliklendirmeyi desteklemek üzere tasarlandı."
+    }
   },
   {
-    slug: "technical-service-rag",
-    title: "Technical Service RAG Assistant",
-    eyebrow: "Field Knowledge Retrieval",
-    tier: "supporting",
-    problem:
-      "Technicians waste valuable service time searching fragmented manuals for model-specific troubleshooting knowledge.",
-    approach:
-      "A hybrid retrieval assistant that combines semantic and lexical search, embeddings, reranking, and grounded answer generation.",
-    architecture:
-      "Document auditing and contextual chunking feed Qdrant and BM25 retrieval, followed by reranking and citation-aware generation.",
-    impact:
-      "Moves technical knowledge from static manuals into an immediate troubleshooting workflow.",
-    technologies: ["Qdrant", "Embeddings", "BM25", "Reranking", "Python"],
-    status: "RAG system under active development",
-    href: "https://github.com/Iberkayo/turkish-appliance-rag-copilot-v2",
-    linkLabel: "View repository",
-    accent: "cyan"
+    "slug": "spare-parts-recommendation",
+    "title": "Spare Parts Recommendation",
+    "tier": "supporting",
+    "featured": false,
+    "eyebrow": "Ranking & confidence modeling",
+    "status": "Applied ML system",
+    "problem": "Incomplete failure descriptions make identifying the right replacement part challenging.",
+    "approach": "Rank candidate parts and assess prediction confidence rather than rely on a single recommendation.",
+    "architecture": "Structured context → ranking model → Top-k candidates → confidence layer",
+    "impact": "A practical shortlist with an option to defer uncertain recommendations.",
+    "technologies": [
+      "Python",
+      "LightGBM",
+      "XGBoost",
+      "Ranking",
+      "Calibration"
+    ],
+    "accent": "cyan",
+    "tr": {
+      "eyebrow": "Sıralama ve güven modelleme",
+      "status": "Uygulamalı ML sistemi",
+      "problem": "Eksik arıza açıklamaları doğru yedek parçayı belirlemeyi zorlaştırır.",
+      "approach": "Tek öneriye dayanmak yerine aday parçaları sıralama ve tahmin güvenini değerlendirme.",
+      "architecture": "Yapılandırılmış bağlam → sıralama modeli → Top-k adaylar → güven katmanı",
+      "impact": "Belirsiz önerileri erteleyebilen pratik bir aday listesi."
+    }
   },
   {
-    slug: "hr-copilot",
-    title: "HR Copilot AI",
-    eyebrow: "Enterprise Knowledge Assistant",
-    tier: "supporting",
-    problem:
-      "Employees and HR teams need reliable answers across policies, legislation, procedures, job descriptions, and document tables.",
-    approach:
-      "A source-grounded assistant with Turkish document cleanup, table-aware ingestion, metadata enrichment, citations, and verified demo scenarios.",
-    architecture:
-      "FastAPI connects OpenAI generation to local Qdrant retrieval; a Streamlit cockpit exposes sources and similarity scores.",
-    impact:
-      "Makes policy knowledge searchable while retaining the document evidence required for trustworthy answers.",
-    technologies: ["FastAPI", "Qdrant", "OpenAI", "Streamlit", "PyMuPDF"],
-    status: "Working enterprise RAG demo",
-    href: "https://github.com/Iberkayo/IK-RAG",
-    linkLabel: "View repository",
-    accent: "lime"
+    "slug": "service-failure-early-warning",
+    "title": "Service Failure Early-Warning",
+    "tier": "supporting",
+    "featured": false,
+    "eyebrow": "Operational analytics",
+    "status": "Applied analytics",
+    "problem": "Emerging failure patterns are difficult to detect in fragmented operational reports.",
+    "approach": "Trend monitoring, dynamic thresholds and cost-oriented drill-downs for early warning.",
+    "architecture": "Operational data → trend and threshold analysis → interactive reports",
+    "impact": "Makes emerging patterns easier to investigate; no confidential performance figures disclosed.",
+    "technologies": [
+      "Python",
+      "pandas",
+      "Plotly",
+      "Analytics"
+    ],
+    "accent": "amber",
+    "tr": {
+      "eyebrow": "Operasyonel analitik",
+      "status": "Uygulamalı analitik",
+      "problem": "Parçalı operasyon raporlarında yeni arıza örüntülerini tespit etmek zordur.",
+      "approach": "Erken uyarı için trend izleme, dinamik eşikler ve maliyet odaklı detay inceleme.",
+      "architecture": "Operasyon verisi → trend ve eşik analizi → etkileşimli raporlar",
+      "impact": "Yeni örüntüleri incelemeyi kolaylaştırır; gizli performans değerleri paylaşılmaz."
+    }
   },
   {
-    slug: "yks-question-engine",
-    title: "YKS Question RAG Engine",
-    eyebrow: "Education Content Intelligence",
-    tier: "supporting",
-    problem:
-      "Exam PDFs are difficult to transform into structured, searchable, reusable question banks for personalized assessment.",
-    approach:
-      "A pipeline for question-level extraction, metadata labeling, similarity retrieval, and grounded generation of new assessment material.",
-    architecture:
-      "PDF parsing and segmentation produce JSONL records that flow into Qdrant retrieval and LLM-assisted generation.",
-    impact:
-      "Creates the foundation for adaptive practice sets derived from an institution’s own content patterns.",
-    technologies: ["PyMuPDF", "Qdrant", "OpenAI", "Pydantic", "RAG"],
-    status: "Early-stage retrieval engine",
-    href: "https://github.com/Iberkayo/yks-question-rag-engine",
-    linkLabel: "View repository",
-    accent: "violet"
+    "slug": "customer-service-copilot",
+    "title": "Customer Service Copilot",
+    "tier": "supporting",
+    "featured": false,
+    "eyebrow": "Natural-language analytics",
+    "status": "Prototype",
+    "problem": "Business users often depend on analysts for routine questions over structured data.",
+    "approach": "A natural-language analytics prototype combining text-to-SQL and understandable response synthesis.",
+    "architecture": "Question → SQL generation → query execution → response synthesis",
+    "impact": "Explores more accessible operational analysis.",
+    "technologies": [
+      "LLM",
+      "Text-to-SQL",
+      "SQLite",
+      "Streamlit"
+    ],
+    "accent": "amber",
+    "tr": {
+      "eyebrow": "Doğal dil ile analitik",
+      "status": "Prototip",
+      "problem": "İş kullanıcıları yapılandırılmış verideki rutin sorular için analistlere bağımlı kalabilir.",
+      "approach": "Text-to-SQL ve anlaşılır yanıt üretimini birleştiren doğal dil analitiği prototipi.",
+      "architecture": "Soru → SQL üretimi → sorgu çalıştırma → yanıt üretimi",
+      "impact": "Operasyonel analizi daha erişilebilir hale getirmeyi araştırır."
+    }
   },
   {
-    slug: "service-failure-early-warning",
-    title: "Service Failure Early-Warning System",
-    eyebrow: "Operational Analytics",
-    tier: "experiment",
-    problem:
-      "Service failures become expensive before operational teams can see which brands and production batches are deteriorating.",
-    approach:
-      "A decision-support dashboard using year-over-year signals, momentum rules, dynamic early-failure thresholds, cost analysis, and batch drill-downs.",
-    architecture:
-      "A pandas pipeline cleans operational spreadsheets and generates Excel reporting plus an interactive Plotly dashboard.",
-    impact:
-      "Surfaces emerging failure patterns and cost exposure in a form operations teams can act on.",
-    technologies: ["pandas", "Plotly", "Python", "Excel", "Analytics"],
-    status: "Operational data product",
-    href: "https://github.com/Iberkayo/vestel-dashboard",
-    linkLabel: "View repository",
-    accent: "amber"
+    "slug": "technical-service-rag",
+    "title": "Technical Service Assistant",
+    "tier": "supporting",
+    "featured": false,
+    "eyebrow": "Hybrid retrieval",
+    "status": "Research prototype",
+    "problem": "Technical knowledge can be fragmented across manuals and reference documents.",
+    "approach": "Hybrid retrieval, reranking and source-grounded generation for technical questions.",
+    "architecture": "Documents → chunking → lexical and semantic retrieval → grounded answer",
+    "impact": "Explores faster, evidence-based knowledge access.",
+    "technologies": [
+      "Qdrant",
+      "BM25",
+      "Embeddings",
+      "Reranking"
+    ],
+    "accent": "cyan",
+    "tr": {
+      "eyebrow": "Hibrit bilgi erişimi",
+      "status": "Araştırma prototipi",
+      "problem": "Teknik bilgi kılavuzlara ve referans dokümanlarına dağılmış olabilir.",
+      "approach": "Teknik sorular için hibrit erişim, yeniden sıralama ve kaynağa dayalı yanıt üretimi.",
+      "architecture": "Dokümanlar → parçalama → sözcüksel ve anlamsal erişim → kaynaklı yanıt",
+      "impact": "Daha hızlı, kanıta dayalı bilgi erişimini araştırır."
+    }
   },
   {
-    slug: "audiobook-generator",
-    title: "Audiobook Generator",
-    eyebrow: "AI Media Pipeline",
-    tier: "experiment",
-    problem:
-      "Naive document-to-speech conversion produces robotic transitions, broken reading order, and uncomfortable silence between segments.",
-    approach:
-      "A document-to-audio pipeline with Turkish sentence segmentation, prosody-aware pauses, silence trimming, room tone, crossfades, and normalization.",
-    architecture:
-      "EPUB/PDF parsing feeds asynchronous neural TTS, followed by pydub and NumPy audio stitching inside a Streamlit product.",
-    impact:
-      "Converts books into more natural, listenable Turkish audio instead of merely concatenating TTS outputs.",
-    technologies: ["Edge TTS", "Streamlit", "pydub", "NumPy", "EPUB/PDF"],
-    status: "Deployed product experiment",
-    href: "https://github.com/Iberkayo/audiobook-generator",
-    linkLabel: "View repository",
-    accent: "rose"
+    "slug": "decisioncore-ai",
+    "title": "DecisionCore AI",
+    "tier": "experiment",
+    "featured": false,
+    "eyebrow": "Organizational decision memory",
+    "status": "Advanced prototype",
+    "problem": "Organizations do not always retain the reasoning behind recurring decisions.",
+    "approach": "A memory-driven workflow with structured decisions, risk identification and human approvals.",
+    "architecture": "Decision cards → agent orchestration → persistent memory → human review",
+    "impact": "Explores organizational learning without removing human control.",
+    "technologies": [
+      "LangGraph",
+      "FastAPI",
+      "PostgreSQL",
+      "LLM"
+    ],
+    "accent": "violet",
+    "tr": {
+      "eyebrow": "Kurumsal karar hafızası",
+      "status": "İleri prototip",
+      "problem": "Kurumlar tekrarlanan kararların gerekçelerini her zaman saklamaz.",
+      "approach": "Yapılandırılmış kararlar, risk tespiti ve insan onayı içeren hafıza odaklı iş akışı.",
+      "architecture": "Karar kartları → ajan orkestrasyonu → kalıcı hafıza → insan denetimi",
+      "impact": "İnsan kontrolünü kaldırmadan kurumsal öğrenmeyi araştırır."
+    }
+  },
+  {
+    "slug": "transcraft",
+    "title": "TransCraft",
+    "tier": "experiment",
+    "featured": false,
+    "eyebrow": "Multi-agent translation",
+    "status": "Research & engineering",
+    "problem": "Long-form translation can lose terminology, narrative continuity and style.",
+    "approach": "Translation agents use scoped memory, terminology controls, critique and editorial review.",
+    "architecture": "Document → strategy and memory → translation → evaluation and review",
+    "impact": "Designed as an inspectable translation workflow rather than one-shot generation.",
+    "technologies": [
+      "LangGraph",
+      "FastAPI",
+      "Langfuse",
+      "MLflow"
+    ],
+    "accent": "rose",
+    "tr": {
+      "eyebrow": "Çok ajanlı çeviri",
+      "status": "Araştırma ve mühendislik",
+      "problem": "Uzun metin çevirilerinde terminoloji, anlatı sürekliliği ve üslup kaybolabilir.",
+      "approach": "Çeviri ajanları kapsamlı hafıza, terminoloji kontrolü, eleştiri ve editoryal denetim kullanır.",
+      "architecture": "Doküman → strateji ve hafıza → çeviri → değerlendirme ve denetim",
+      "impact": "Tek seferlik üretim yerine incelenebilir bir çeviri iş akışı olarak tasarlandı."
+    }
+  },
+  {
+    "slug": "hr-copilot",
+    "title": "HR Copilot AI",
+    "tier": "experiment",
+    "featured": false,
+    "eyebrow": "Enterprise knowledge retrieval",
+    "status": "Working demo",
+    "problem": "Policy and procedure information can be difficult to navigate across complex documents.",
+    "approach": "A source-grounded assistant with table-aware ingestion, metadata and citations.",
+    "architecture": "Document processing → retrieval → grounded generation → source display",
+    "impact": "Demonstrates document-backed question answering.",
+    "technologies": [
+      "FastAPI",
+      "Qdrant",
+      "OpenAI",
+      "PyMuPDF"
+    ],
+    "accent": "violet",
+    "tr": {
+      "eyebrow": "Kurumsal bilgi erişimi",
+      "status": "Çalışan demo",
+      "problem": "Karmaşık dokümanlardaki politika ve prosedür bilgilerine erişmek zor olabilir.",
+      "approach": "Tablo duyarlı veri aktarımı, metadata ve kaynak atıfları içeren asistan.",
+      "architecture": "Doküman işleme → bilgi erişimi → kaynaklı üretim → kaynak gösterimi",
+      "impact": "Dokümana dayalı soru yanıtlama yaklaşımını gösterir."
+    }
   }
 ];
-
-export const featuredProjects = projects.filter((project) => project.featured);
-
+export const featuredProjects = projects.filter(p=>p.featured);
 export const projectGroups = [
-  {
-    key: "flagship" as const,
-    index: "01",
-    title: "Flagship products",
-    description:
-      "The clearest expression of my product direction: systems that help people make operational, educational, and organizational decisions."
-  },
-  {
-    key: "supporting" as const,
-    index: "02",
-    title: "AI & retrieval systems",
-    description:
-      "Focused systems for document intelligence, grounded generation, memory, evaluation, and domain-specific knowledge access."
-  },
-  {
-    key: "experiment" as const,
-    index: "03",
-    title: "Data & product experiments",
-    description:
-      "Applied explorations that turn specialized data, media, and workflows into practical user-facing tools."
-  }
+ {key:"flagship" as const,index:"01",title:"Independent Products",description:"Independent product development",tr:"Bağımsız Ürünler"},
+ {key:"supporting" as const,index:"02",title:"Enterprise Data Science",description:"Applied data science and operational AI",tr:"Kurumsal Veri Bilimi"},
+ {key:"experiment" as const,index:"03",title:"AI Research & Engineering",description:"Research prototypes and AI systems",tr:"Yapay Zeka Araştırma ve Mühendislik"}
 ];
