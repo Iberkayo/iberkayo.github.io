@@ -7,11 +7,11 @@ export const projects: Project[] = [
     "tier": "flagship",
     "featured": true,
     "eyebrow": "AI reading & listening",
-    "status": "iOS submission",
+    "status": "iOS development · release unverified",
     "problem": "Language barriers and fragmented reading workflows make it difficult to consume long-form content.",
     "approach": "A mobile experience for importing, reading, translating and listening to content in Turkish.",
     "architecture": "Content import → text processing → translation → audio generation → mobile playback",
-    "impact": "An integrated reading and listening workflow; App Store approval is not yet confirmed.",
+    "impact": "Shared API and QA checks support a reading and listening workflow; store availability is not verified.",
     "technologies": [
       "React Native",
       "Expo",
@@ -22,11 +22,11 @@ export const projects: Project[] = [
     "accent": "cyan",
     "tr": {
       "eyebrow": "Yapay zeka ile okuma ve dinleme",
-      "status": "iOS incelemesine gönderildi",
+      "status": "iOS geliştirme · yayın doğrulanmadı",
       "problem": "Dil engelleri ve parçalı okuma süreçleri uzun içeriklere erişimi zorlaştırıyor.",
       "approach": "İçerikleri içe aktarma, okuma, Türkçeye çevirme ve dinleme için mobil deneyim.",
       "architecture": "İçerik aktarımı → metin işleme → çeviri → ses üretimi → mobil oynatma",
-      "impact": "Bütünleşik okuma ve dinleme akışı; App Store onayı henüz doğrulanmadı."
+      "impact": "Ortak API ve kalite kontrolleri okuma ve dinleme akışını destekler; mağaza yayını doğrulanmadı."
     }
   },
   {
@@ -35,11 +35,11 @@ export const projects: Project[] = [
     "tier": "flagship",
     "featured": true,
     "eyebrow": "Education decision intelligence",
-    "status": "Live SaaS",
+    "status": "Web SaaS · goal-relative risk",
     "problem": "Institutions need to recognize declining student performance before intervention opportunities disappear.",
-    "approach": "A decision-support SaaS combining assessment trends, risk signals, target tracking and reporting.",
+    "approach": "Student target tracking, score-to-rank interpolation and bounded rank-gap risk in a decision-support SaaS.",
     "architecture": "Assessment data → scoring pipelines → API → dashboards and reports",
-    "impact": "Designed to help educators prioritize students and coordinate interventions.",
+    "impact": "Designed to prioritize student follow-up; admission probability and intervention uplift are not established.",
     "technologies": [
       "FastAPI",
       "PostgreSQL",
@@ -52,11 +52,11 @@ export const projects: Project[] = [
     "linkLabel": "Visit product",
     "tr": {
       "eyebrow": "Eğitim karar destek sistemi",
-      "status": "Yayında",
+      "status": "Web SaaS · hedefe göre risk",
       "problem": "Kurumların öğrenci performansındaki gerilemeyi erken fark etmesi gerekir.",
-      "approach": "Deneme trendleri, risk sinyalleri, hedef takibi ve raporlamayı birleştiren SaaS.",
+      "approach": "Karar destek SaaS'ında öğrenci hedef takibi, puan-sıralama interpolasyonu ve sınırlı sıralama farkı riski.",
       "architecture": "Deneme verisi → skorlama → API → dashboard ve raporlar",
-      "impact": "Eğitimcilerin öğrencileri önceliklendirmesine ve aksiyonları koordine etmesine yardımcı olmak üzere tasarlandı."
+      "impact": "Öğrenci takibini önceliklendirmek üzere tasarlandı; yerleşme olasılığı ve müdahale etkisi kanıtlanmadı."
     }
   },
   {
@@ -93,10 +93,10 @@ export const projects: Project[] = [
     "tier": "flagship",
     "featured": true,
     "eyebrow": "Generative audio production",
-    "status": "In development",
+    "status": "Engine prototype · app planned",
     "problem": "Producing serialized audio fiction requires continuity across scripts, voices and episodes.",
-    "approach": "An independent audio-fiction product with a structured production pipeline and mobile listening experience.",
-    "architecture": "Story development → structured scripts → voice and audio processing → episode delivery",
+    "approach": "A segmented audio production engine; a separate mobile listening product is planned.",
+    "architecture": "Structured script → segment render → take selection → mixing and export",
     "impact": "Aims to support repeatable, editorially reviewed audio production; not yet launched.",
     "technologies": [
       "Generative AI",
@@ -108,10 +108,10 @@ export const projects: Project[] = [
     "accent": "rose",
     "tr": {
       "eyebrow": "Üretken yapay zeka ile sesli içerik",
-      "status": "Geliştirme aşamasında",
+      "status": "Motor prototipi · uygulama planlanıyor",
       "problem": "Sesli diziler senaryo, ses ve bölümler arasında tutarlılık gerektirir.",
-      "approach": "Yapılandırılmış üretim hattı ve mobil dinleme deneyimine sahip bağımsız sesli kurgu ürünü.",
-      "architecture": "Hikaye geliştirme → yapılandırılmış senaryo → ses işleme → bölüm sunumu",
+      "approach": "Segmentli ses üretim motoru; ayrı mobil dinleme ürünü planlanıyor.",
+      "architecture": "Yapılandırılmış senaryo → segment üretimi → ses seçimi → miks ve dışa aktarma",
       "impact": "Tekrarlanabilir ve editoryal olarak denetlenen ses üretimini hedefler; henüz yayında değil."
     }
   },
@@ -148,26 +148,23 @@ export const projects: Project[] = [
     "tier": "supporting",
     "featured": false,
     "eyebrow": "Ranking & confidence modeling",
-    "status": "Applied ML system",
+    "status": "Research · evidence limited",
     "problem": "Incomplete failure descriptions make identifying the right replacement part challenging.",
-    "approach": "Rank candidate parts and assess prediction confidence rather than rely on a single recommendation.",
+    "approach": "Design approach: ranked part candidates with confidence-aware deferral.",
     "architecture": "Structured context → ranking model → Top-k candidates → confidence layer",
-    "impact": "A practical shortlist with an option to defer uncertain recommendations.",
+    "impact": "Proposed shortlist and deferral workflow; implementation results not available.",
     "technologies": [
-      "Python",
-      "LightGBM",
-      "XGBoost",
-      "Ranking",
-      "Calibration"
+      "Top-k Ranking",
+      "Confidence Modeling"
     ],
     "accent": "cyan",
     "tr": {
       "eyebrow": "Sıralama ve güven modelleme",
-      "status": "Uygulamalı ML sistemi",
+      "status": "Araştırma · sınırlı kanıt",
       "problem": "Eksik arıza açıklamaları doğru yedek parçayı belirlemeyi zorlaştırır.",
-      "approach": "Tek öneriye dayanmak yerine aday parçaları sıralama ve tahmin güvenini değerlendirme.",
+      "approach": "Tasarım yaklaşımı: güvene göre ertelenebilen sıralı parça adayları.",
       "architecture": "Yapılandırılmış bağlam → sıralama modeli → Top-k adaylar → güven katmanı",
-      "impact": "Belirsiz önerileri erteleyebilen pratik bir aday listesi."
+      "impact": "Önerilen aday listesi ve erteleme akışı; uygulama sonuçları erişilebilir değil."
     }
   },
   {
@@ -203,21 +200,20 @@ export const projects: Project[] = [
     "tier": "supporting",
     "featured": false,
     "eyebrow": "Natural-language analytics",
-    "status": "Prototype",
+    "status": "Described prototype · code unverified",
     "problem": "Business users often depend on analysts for routine questions over structured data.",
     "approach": "A natural-language analytics prototype combining text-to-SQL and understandable response synthesis.",
     "architecture": "Question → SQL generation → query execution → response synthesis",
     "impact": "Explores more accessible operational analysis.",
     "technologies": [
-      "LLM",
       "Text-to-SQL",
-      "SQLite",
-      "Streamlit"
+      "LLM",
+      "Query Validation"
     ],
     "accent": "amber",
     "tr": {
       "eyebrow": "Doğal dil ile analitik",
-      "status": "Prototip",
+      "status": "Tanımlanan prototip · kod doğrulanmadı",
       "problem": "İş kullanıcıları yapılandırılmış verideki rutin sorular için analistlere bağımlı kalabilir.",
       "approach": "Text-to-SQL ve anlaşılır yanıt üretimini birleştiren doğal dil analitiği prototipi.",
       "architecture": "Soru → SQL üretimi → sorgu çalıştırma → yanıt üretimi",
@@ -230,10 +226,10 @@ export const projects: Project[] = [
     "tier": "supporting",
     "featured": false,
     "eyebrow": "Hybrid retrieval",
-    "status": "Research prototype",
+    "status": "Corpus pipeline · research",
     "problem": "Technical knowledge can be fragmented across manuals and reference documents.",
-    "approach": "Hybrid retrieval, reranking and source-grounded generation for technical questions.",
-    "architecture": "Documents → chunking → lexical and semantic retrieval → grounded answer",
+    "approach": "Document inventory, PDF extraction and chunk preparation; hybrid retrieval is a research milestone.",
+    "architecture": "Public manuals → corpus manifest → page extraction → chunk preparation",
     "impact": "Explores faster, evidence-based knowledge access.",
     "technologies": [
       "Qdrant",
@@ -244,10 +240,10 @@ export const projects: Project[] = [
     "accent": "cyan",
     "tr": {
       "eyebrow": "Hibrit bilgi erişimi",
-      "status": "Araştırma prototipi",
+      "status": "Korpus hattı · araştırma",
       "problem": "Teknik bilgi kılavuzlara ve referans dokümanlarına dağılmış olabilir.",
-      "approach": "Teknik sorular için hibrit erişim, yeniden sıralama ve kaynağa dayalı yanıt üretimi.",
-      "architecture": "Dokümanlar → parçalama → sözcüksel ve anlamsal erişim → kaynaklı yanıt",
+      "approach": "Doküman envanteri, PDF ayrıştırma ve parça hazırlama; hibrit erişim araştırma hedefidir.",
+      "architecture": "Public kılavuzlar → korpus manifesti → sayfa çıkarımı → parça hazırlama",
       "impact": "Daha hızlı, kanıta dayalı bilgi erişimini araştırır."
     }
   },
