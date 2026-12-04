@@ -65,6 +65,23 @@ try{
   await page.keyboard.press("Tab");check(await page.locator(".skip-link").evaluate(e=>e===document.activeElement),"Skip link not first tab target");
   await context.close();
  }
+ const worldContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"no-preference"});const worldPage=await worldContext.newPage();
+ await worldPage.goto(url+"/",{waitUntil:"networkidle"});
+ const sceneSteps=worldPage.locator(".world-step");check(await sceneSteps.count()===4,"World: four stages expected");
+ if(await sceneSteps.count()===4){
+  const positions=[];
+  for(const i of [0,1,2,3,1,0]){
+   await sceneSteps.nth(i).evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}));
+   await worldPage.waitForFunction(n=>document.querySelector(".world-journey")?.getAttribute("data-world-active")===String(n),i);
+   const vb=await worldPage.locator(".world-panorama").getAttribute("viewBox");positions.push({stage:i,viewBox:vb});
+   check(!!vb&&Math.abs(Number(vb.split(" ")[0])+Number(vb.split(" ")[2])/2-[360,1020,1680,2340][i])<12,"World camera position mismatch "+i);
+  }
+  results.world={positions};
+ }
+ await worldContext.close();
+ const staticContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});const staticPage=await staticContext.newPage();await staticPage.goto(url+"/");
+ check(!(await staticPage.locator(".world-stage").isVisible()),"Reduced motion: sticky scene should be hidden");
+ check(await staticPage.locator(".world-mobile-art:visible").count()===4,"Reduced motion: four static scenes expected");await staticContext.close();
  const chromePath=process.env.CHROME_PATH||chromium.executablePath();
  await browser.close();browser=null;
  for(const route of ["/","/projects/","/projects/inktoear/"]){
