@@ -27,7 +27,7 @@ const results={routes:[],lighthouse:[],errors:[]};
 let browser;
 function check(test,message){if(!test)results.errors.push(message)}
 try{
- browser=await chromium.launch({headless:true});
+ browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}: {})});
  for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:740}]){
   const context=await browser.newContext({viewport});
   const page=await context.newPage();
@@ -65,7 +65,7 @@ try{
   await page.keyboard.press("Tab");check(await page.locator(".skip-link").evaluate(e=>e===document.activeElement),"Skip link not first tab target");
   await context.close();
  }
- const chromePath=chromium.executablePath();
+ const chromePath=process.env.CHROME_PATH||chromium.executablePath();
  await browser.close();browser=null;
  for(const route of ["/","/projects/","/projects/inktoear/"]){
   const name=route==="/"?"home":route.replaceAll("/","-");
