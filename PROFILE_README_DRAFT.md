@@ -19,4 +19,4 @@ Python · SQL · Machine Learning · Statistical Modeling · LLM · RAG · FastA
 
 Some of my work is proprietary or private. The portfolio describes the problems, approaches and public-safe system designs without publishing private source code.
 
-[LinkedIn](https://linkedin.com/in/ibrahim-berkay-oz) · [Portfolio](https://iberkayo.github.io/)
+[LinkedIn](https://www.linkedin.com/in/ibrahim-berkay-oz) · [Portfolio](https://iberkayo.github.io/)
