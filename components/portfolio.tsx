@@ -1,45 +1,190 @@
 "use client";
+
 import Link from "next/link";
-import {ArrowUpRight,ArrowRight,ArrowLeft,Github,Linkedin,Mail,Headphones,GraduationCap,ChartNoAxesCombined,AudioLines,Layers3,Database,BrainCircuit} from "lucide-react";
-import {projects,projectGroups,type Project} from "@/data/projects";
-import {useLocale} from "@/components/locale";
-import {cases} from "@/data/evidence";
-import {ScrollJourney} from "@/components/scroll-journey";
-const skills: [string,string,string[],string][]=[
- ["Data Science","Veri Bilimi",["Statistical inference","Probability","Forecasting","Evaluation"],"bo-football-intelligence"],
- ["Machine Learning","Makine Öğrenmesi",["Classification","Ranking","Calibration"],"service-call-intelligence"],
- ["AI Engineering","YZ Mühendisliği",["LLM","RAG","Multi-agent systems"],"transcraft"],
- ["Data & Backend","Veri ve Backend",["Python","SQL","FastAPI","PostgreSQL","Redis"],"edutarget"],
- ["Mobile & Product","Mobil ve Ürün",["React Native","Expo","iOS","B2B SaaS"],"inktoear"],
- ["Infrastructure","Altyapı",["Docker","CI/CD"],"inktoear"]
+import { ArrowUpRight, ArrowRight, ArrowLeft, Github, Linkedin, Mail } from "lucide-react";
+import { projects, projectGroups, type Project } from "@/data/projects";
+import { cases } from "@/data/evidence";
+import { productMedia } from "@/data/product-media";
+import { useLocale } from "@/components/locale";
+
+const github = "https://github.com/Iberkayo";
+const linkedin = "https://www.linkedin.com/in/ibrahim-berkay-oz";
+const email = "mailto:ibrahimberkayoz@gmail.com";
+
+const skillGroups: [string, string, string][] = [
+  ["Data science", "Veri bilimi", "Statistical modeling · forecasting · evaluation"],
+  ["Machine learning", "Makine öğrenmesi", "Classification · ranking · calibration"],
+  ["AI engineering", "YZ mühendisliği", "LLMs · RAG · agents"],
+  ["Product engineering", "Ürün mühendisliği", "Python · FastAPI · React Native · iOS"],
+  ["Data & infrastructure", "Veri ve altyapı", "SQL · PostgreSQL · Redis · Docker · CI/CD"],
 ];
-const icons=[Headphones,GraduationCap,ChartNoAxesCombined,AudioLines];
-function ProjectCard({p,index}:{p:Project;index:number}){
- const {lang,t}=useLocale(); const c=lang==="tr"?p.tr:p; const Icon=icons[projects.indexOf(p)]|| (p.tier==="supporting"?Database:BrainCircuit); const proof=cases[p.slug];
- return <Link href={"/projects/"+p.slug+"/"} className={"project-tile tone-"+p.accent}>
-  <div className="tile-top"><span className="tile-icon"><Icon size={23}/></span><span className="mono">{String(index+1).padStart(2,"0")}</span></div>
-  <span className="kicker">{c.eyebrow}</span><h3>{p.title}</h3><p>{c.approach}</p>
-  <div className="tags">{p.technologies.slice(0,3).map(s=><span key={s}>{s}</span>)}</div>
-  <div className="tile-bottom"><span>{proof.level==="limited"?t("Evidence limited","Kanıt sınırlı"):c.status}</span><ArrowUpRight size={19} aria-label={t("Case study","Vaka incelemesi")}/></div>
- </Link>
+
+const spotlight = ["edutarget", "service-call-intelligence", "bo-football-intelligence", "transcraft"];
+
+function ProductLinks({ p }: { p: Project }) {
+  const { lang, t } = useLocale();
+  const c = lang === "tr" ? p.tr : p;
+  const href = c.href ?? p.href;
+  return <div className="product-links">
+    <Link href={"/projects/" + p.slug + "/"} className="inline-link">{t("Case study", "Vaka incelemesi")} <ArrowRight size={16} aria-hidden="true" /></Link>
+    {href && <a href={href} className="inline-link" target="_blank" rel="noopener noreferrer">{c.linkLabel ?? t("Visit product", "Ürünü ziyaret et")} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+  </div>;
 }
-function Groups(){const {t}=useLocale();return <>{projectGroups.map(g=><section key={g.key} className="group-section"><div className="group-heading"><span className="mono">{g.index}</span><h2>{t(g.title,g.tr)}</h2><span className="mono">{projects.filter(p=>p.tier===g.key).length} {t("projects","proje")}</span></div><div className="project-grid">{projects.filter(p=>p.tier===g.key).map((p,i)=><ProjectCard p={p} index={i} key={p.slug}/>)}</div></section>)}</>}
-export function Home(){const {t}=useLocale();return <>
- <section className="shell hero" id="home"><div className="hero-copy"><span className="kicker"><span className="signal"/> {t("Independent products / Applied intelligence","Bağımsız ürünler / Uygulamalı zeka")}</span><p className="role">{t("Data Scientist · AI Engineer · Product Builder","Veri Bilimci · Yapay Zeka Mühendisi · Ürün Geliştirici")}</p><h1>{t("Building intelligent systems","Akıllı sistemleri")} <em>{t("from first principles.","temelden tasarlıyorum.")}</em></h1><p className="lead">{t("Ibrahim Berkay Öz — statistical modeling, applied machine learning and AI engineering, from problem definition to evaluated products.","Ibrahim Berkay Öz — problem tanımından değerlendirilen ürünlere, istatistiksel modelleme, uygulamalı makine öğrenmesi ve yapay zeka mühendisliği.")}</p><div className="actions"><a className="primary" href="#projects">{t("Explore my work","Projeleri keşfet")}<ArrowRight size={17}/></a><a className="secondary" href="https://github.com/Iberkayo" target="_blank" rel="noopener noreferrer"><Github size={17}/> GitHub</a></div></div>
- <div className="hero-panel"><div className="panel-head"><span className="mono">{t("SYSTEMS / PRACTICE","SİSTEMLER / UYGULAMA")}</span><Layers3 size={19}/></div>{[["01","Data Science","İstatistik ve modelleme","Statistics & modeling"],["02","AI Engineering","LLM, RAG ve ajanlar","LLMs, RAG & agents"],["03","Product Development","Mobil, web ve altyapı","Mobile, web & infrastructure"]].map(([n,name,tr,en])=><div className="panel-row" key={n}><span className="mono">{n}</span><div><strong>{name}</strong><p>{t(en,tr)}</p></div><ArrowUpRight size={16}/></div>)}<div className="panel-foot mono">{projects.length} {t("SELECTED PROJECTS","SEÇİLMİŞ PROJE")}</div></div></section>
- <section id="projects" className="shell section"><div className="section-head"><div><span className="kicker">{t("Selected work / 01—04","Seçilmiş çalışmalar / 01—04")}</span><h2>{t("A journey through my work.","Çalışmalarım arasında bir yolculuk.")}</h2></div><Link className="text-link" href="/projects/">{t("Project archive","Proje arşivi")} <ArrowRight size={15}/></Link></div><ScrollJourney/><div className="archive-call"><p>{t("Eight more case studies in enterprise data science and AI research.","Kurumsal veri bilimi ve yapay zeka araştırmalarında sekiz vaka incelemesi daha.")}</p><Link className="secondary" href="/projects/">{t("View all 12 projects","12 projenin tamamını gör")} <ArrowRight size={16}/></Link></div></section>
- <section id="approach" className="shell section"><span className="kicker">{t("How I work","Çalışma yaklaşımım")}</span><h2 className="section-title">{t("From problem to evaluation","Problemden değerlendirmeye")}</h2><div className="steps">{[["Frame the problem","Problemi tanımla","Understand users, data and constraints.","Kullanıcıları, veriyi ve kısıtları anla."],["Model the decision","Kararı modelle","Define uncertainty, assumptions and baselines.","Belirsizliği, varsayımları ve temel modelleri tanımla."],["Build the system","Sistemi geliştir","Connect models, APIs and product interfaces.","Modelleri, API'leri ve ürün arayüzlerini birleştir."],["Evaluate outcomes","Sonuçları değerlendir","Test reliability and practical value.","Güvenilirliği ve pratik değeri test et."]].map(([en,tr,desc,dt],i)=><div key={en}><span className="mono">0{i+1}</span><h3>{t(en,tr)}</h3><p>{t(desc,dt)}</p></div>)}</div></section>
- <section id="about" className="shell section"><span className="kicker">{t("About & expertise","Hakkımda ve uzmanlık")}</span><h2 className="section-title">{t("Data science meets product engineering.","Veri bilimi ve ürün mühendisliği.")}</h2><p className="lead">{t("Based in İzmir, Türkiye. I work across applied machine learning, statistical evaluation and AI product development, with an emphasis on reliable systems and clear problem framing.","İzmir, Türkiye. Uygulamalı makine öğrenmesi, istatistiksel değerlendirme ve yapay zeka ürün geliştirme alanlarında güvenilir sistemlere ve doğru problem tanımına odaklanıyorum.")}</p><div className="skills">{skills.map(([en,tr,items,slug])=><article key={en as string}><h3>{t(en as string,tr as string)}</h3><div className="tags">{items.map(s=><span key={s}>{s}</span>)}</div><Link className="text-link skill-link" href={"/projects/"+slug+"/"}>{t("Related case study","İlgili vaka incelemesi")} <ArrowUpRight size={14}/></Link></article>)}</div></section>
- <section id="contact" className="shell section contact"><span className="kicker">{t("Connect","İletişim")}</span><h2>{t("Let's talk about intelligent systems.","Akıllı sistemler üzerine konuşalım.")}</h2><div className="actions"><a className="secondary" href="https://github.com/Iberkayo"><Github size={17}/> GitHub</a><a className="secondary" href="https://www.linkedin.com/in/ibrahim-berkay-oz" target="_blank" rel="noopener noreferrer"><Linkedin size={17}/> LinkedIn</a><a className="secondary" href="mailto:ibrahimberkayoz@gmail.com"><Mail size={17}/> {t("Email","E-posta")}</a></div></section>
- </>}
-export function Archive(){const {t}=useLocale();return <section className="shell archive"><span className="kicker">{t("Portfolio / index","Portföy / dizin")}</span><h1>{t("Project archive","Proje arşivi")}</h1><p className="lead">{t("Selected independent products, applied data science and AI research. Proprietary source code and confidential enterprise details are not published here.","Seçilmiş bağımsız ürünler, uygulamalı veri bilimi ve yapay zeka araştırmaları. Özel kaynak kodlar ve gizli kurumsal detaylar burada yayınlanmaz.")}</p><Groups/></section>}
-export function CaseStudy({p}:{p:Project}){
- const {lang,t}=useLocale();const c=lang==="tr"?p.tr:p;const proof=cases[p.slug];const e=proof[lang];
- const sections=[[t("Research question","Araştırma sorusu"),e.question],[t("Contribution area","Katkı alanı"),e.role],[t("Engineering decision","Mühendislik kararı"),e.decision],[t("Alternatives & trade-offs","Alternatifler ve ödünleşimler"),e.tradeoff]];
- return <article className={"shell case-page tone-"+p.accent}><Link className="text-link" href="/projects/"><ArrowLeft size={16}/> {t("All projects","Tüm projeler")}</Link><div className="case-hero"><span className="kicker">{c.eyebrow}</span><h1>{p.title}</h1><p className="lead">{c.approach}</p><div className="tags"><span>{c.status}</span>{p.technologies.map(s=><span key={s}>{s}</span>)}</div>{p.href&&<a className="primary" href={c.href??p.href} target="_blank" rel="noopener noreferrer">{c.linkLabel??t("Visit product","Ürünü ziyaret et")}<ArrowUpRight size={16}/></a>}</div>
- <aside className="evidence-strip"><span className="kicker">{proof.level==="limited"?t("Evidence limited","Kanıt sınırlı"):proof.level==="public"?t("Public evidence available","Public kanıt mevcut"):t("Source reviewed","Kaynak incelendi")}</span><p>{t("Evidence types: ","Kanıt türleri: ")}{e.source}. {t("Review of repository material, not a fresh execution or independent validation.","Repo materyali incelendi; yeni test koşusu veya bağımsız doğrulama değildir.")}</p></aside>
- <div className="case-body">{sections.map(([name,copy],i)=><section key={name}><span className="mono">0{i+1}</span><h2>{name}</h2><p>{copy}</p></section>)}
- <section className="wide"><span className="mono">05</span><h2>{t("System overview","Sistem özeti")}</h2><div className="pipeline">{c.architecture.split(" → ").map((s,i)=><div key={s}><span className="mono">0{i+1}</span><strong>{s}</strong></div>)}</div><p className="subtle">{t("Conceptual workflow, not a screenshot or production topology.","Kavramsal iş akışı; ürün ekranı veya üretim topolojisi değildir.")}</p></section>
- <section className="wide"><span className="mono">06</span><h2>{t("Evidence & evaluation","Kanıt ve değerlendirme")}</h2><p>{e.evidence}</p>{proof.links.length>0&&<div className="actions">{proof.links.map(l=><a key={l.url} href={l.url} className="text-link">{l.label}<ArrowUpRight size={15}/></a>)}</div>}</section>
- <section className="wide"><span className="mono">07</span><h2>{t("Limitations & status","Sınırlılıklar ve durum")}</h2><p>{e.limits}</p><p className="subtle">{t("Private implementation details and unapproved metrics are intentionally excluded.","Özel uygulama detayları ve onaylanmamış metrikler özellikle hariç tutulmuştur.")}</p></section></div></article>
+
+function PublishedProducts() {
+  const { t } = useLocale();
+  const ink = projects.find(p => p.slug === "inktoear")!;
+  return <div className="published-grid">
+    <article className="published-item">
+      <div className="product-art ink-art">
+        <img src={productMedia["inktoear-bilingual"]} width={230} height={500} alt={t("InkToEar side-by-side translation screen", "InkToEar yan yana çeviri ekranı")} />
+        <img src={productMedia["inktoear-podcast"]} width={230} height={500} alt={t("InkToEar podcast screen", "InkToEar podcast ekranı")} />
+      </div>
+      <div className="product-caption">
+        <p className="product-meta">{t("iOS app · Released", "iOS uygulaması · Yayında")}</p>
+        <h3>InkToEar</h3>
+        <p>{t("Translate and listen to books, PDFs and articles in 17 languages.", "Kitapları, PDF’leri ve makaleleri 17 dilde çevir, oku ve dinle.")}</p>
+        <ProductLinks p={ink} />
+      </div>
+    </article>
+    <article className="published-item">
+      <div className="product-art dusk-art">
+        <img src={productMedia["duskfile-face"]} width={230} height={500} alt={t("Duskfile detective game artwork", "Duskfile dedektif oyunu görseli")} />
+        <img src={productMedia["duskfile-strike"]} width={230} height={500} alt={t("Duskfile evidence and contradiction mechanic", "Duskfile delil ve çelişki mekaniği")} />
+      </div>
+      <div className="product-caption">
+        <p className="product-meta">{t("iOS game · Released", "iOS oyunu · Yayında")}</p>
+        <h3>Duskfile</h3>
+        <p>{t("A noir detective game built around evidence, contradictions and ten interconnected cases.", "Deliller, çelişkiler ve birbirine bağlı on vaka üzerine kurulu noir dedektif oyunu.")}</p>
+        <div className="product-links"><a className="inline-link" target="_blank" rel="noopener noreferrer" href={t("https://apps.apple.com/us/app/duskfile-noir-detective/id6848039412", "https://apps.apple.com/tr/app/duskfile-noir-detective/id6848039412")}>{t("View on the App Store", "App Store’da gör")} <ArrowUpRight size={16} aria-hidden="true" /></a></div>
+      </div>
+    </article>
+  </div>;
+}
+
+function ProjectRow({ p }: { p: Project }) {
+  const { lang, t } = useLocale();
+  const c = lang === "tr" ? p.tr : p;
+  const proof = cases[p.slug];
+  return <Link href={"/projects/" + p.slug + "/"} className="project-row">
+    <div className="row-title">
+      <p className="product-meta">{c.eyebrow}</p>
+      <h3>{p.title}</h3>
+    </div>
+    <div className="row-copy">
+      <p>{c.approach}</p>
+      <span className="row-stack">{p.technologies.slice(0, 3).join(" · ")}</span>
+    </div>
+    <div className="row-end">
+      <span>{proof.level === "limited" ? t("Evidence limited", "Kanıt sınırlı") : c.status}</span>
+      <ArrowUpRight size={21} aria-hidden="true" />
+    </div>
+  </Link>;
+}
+
+export function Home() {
+  const { t } = useLocale();
+  return <>
+    <section className="shell intro" id="home">
+      <div className="intro-title">
+        <p className="location">{t("İzmir, Türkiye", "İzmir, Türkiye")}</p>
+        <h1>İbrahim Berkay Öz<span>.</span></h1>
+        <p className="intro-role">{t("Data Scientist & AI Engineer", "Veri Bilimci ve YZ Mühendisi")}</p>
+      </div>
+      <div className="intro-note">
+        <p>{t("I work on applied machine learning and build independent products — from statistical models and AI systems to software people can use.", "Uygulamalı makine öğrenmesi üzerine çalışıyor, istatistiksel modellerden yapay zeka sistemlerine ve insanların kullanabildiği yazılımlara kadar bağımsız ürünler geliştiriyorum.")}</p>
+        <div className="intro-links">
+          <a className="inline-link" href={github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a className="inline-link" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a className="inline-link" href={email}>{t("Email", "E-posta")} <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+    <section className="shell editorial-section" id="projects">
+      <div className="section-heading">
+        <h2>{t("Published products", "Yayımlanan ürünler")}</h2>
+        <span>{t("Independent iOS development", "Bağımsız iOS geliştirme")}</span>
+      </div>
+      <PublishedProducts />
+    </section>
+    <section className="shell editorial-section" id="technical-work">
+      <div className="section-heading">
+        <h2>{t("Selected technical work", "Seçilmiş teknik çalışmalar")}</h2>
+        <Link className="inline-link" href="/projects/">{t("All case studies", "Tüm vaka incelemeleri")} <ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
+      <div className="project-list">{spotlight.map(slug => <ProjectRow key={slug} p={projects.find(p => p.slug === slug)!} />)}</div>
+    </section>
+    <section className="shell editorial-section about-section" id="about">
+      <div className="about-copy">
+        <h2>{t("About me", "Hakkımda")}</h2>
+        <p>{t("Based in İzmir. My work spans applied machine learning, statistical evaluation and AI product development. I focus on defining the problem, making model assumptions visible, and evaluating results before putting a system into use.", "İzmir’de yaşıyorum. Uygulamalı makine öğrenmesi, istatistiksel değerlendirme ve yapay zeka ürünü geliştirme alanlarında çalışıyorum. Problemi doğru tanımlamaya, model varsayımlarını görünür kılmaya ve sistemi kullanıma almadan önce sonuçları değerlendirmeye odaklanıyorum.")}</p>
+      </div>
+      <div className="skill-list" id="approach">
+        {skillGroups.map(([en,tr,stack]) => <div key={en}><h3>{t(en,tr)}</h3><p>{stack}</p></div>)}
+      </div>
+    </section>
+    <section className="shell editorial-section contact-section" id="contact">
+      <h2>{t("Get in touch", "İletişime geç")}</h2>
+      <div className="contact-links">
+        <a href={email} className="inline-link"><Mail size={17} aria-hidden="true" /> {t("Email me", "E-posta gönder")} <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a href={github} target="_blank" rel="noopener noreferrer" className="inline-link"><Github size={17} aria-hidden="true" /> GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-link"><Linkedin size={17} aria-hidden="true" /> LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
+      </div>
+    </section>
+  </>;
+}
+
+export function Archive() {
+  const { t } = useLocale();
+  return <section className="shell archive">
+    <div className="page-heading">
+      <p className="location">{t("Portfolio", "Portföy")}</p>
+      <h1>{t("Case studies", "Vaka incelemeleri")}</h1>
+      <p className="lead">{t("Independent products, applied data science and AI research. Private source code and confidential enterprise details are not published here.", "Bağımsız ürünler, uygulamalı veri bilimi ve yapay zeka araştırmaları. Özel kaynak kodlar ve gizli kurumsal detaylar burada yayınlanmaz.")}</p>
+    </div>
+    {projectGroups.map(g => <section key={g.key} className="archive-group">
+      <div className="section-heading"><h2>{t(g.title,g.tr)}</h2><span>{projects.filter(p => p.tier === g.key).length} {t("projects", "proje")}</span></div>
+      <div className="project-list">{projects.filter(p => p.tier === g.key).map(p => <ProjectRow key={p.slug} p={p} />)}</div>
+    </section>)}
+  </section>;
+}
+
+export function CaseStudy({ p }: { p: Project }) {
+  const { lang, t } = useLocale();
+  const c = lang === "tr" ? p.tr : p;
+  const proof = cases[p.slug];
+  const e = proof[lang];
+  const href = c.href ?? p.href;
+  const sections = [
+    [t("Research question", "Araştırma sorusu"), e.question],
+    [t("Contribution area", "Katkı alanı"), e.role],
+    [t("Engineering decision", "Mühendislik kararı"), e.decision],
+    [t("Alternatives & trade-offs", "Alternatifler ve ödünleşimler"), e.tradeoff],
+  ];
+  return <article className="shell case-page">
+    <Link className="inline-link back-link" href="/projects/"><ArrowLeft size={16} aria-hidden="true" /> {t("All projects", "Tüm projeler")}</Link>
+    <div className="case-hero">
+      <div className="case-intro">
+        <p className="product-meta">{c.eyebrow}</p>
+        <h1>{p.title}</h1>
+        <p className="lead">{c.approach}</p>
+        <p className="case-stack">{c.status} <span aria-hidden="true">/</span> {p.technologies.join(" · ")}</p>
+        {href && <a className="primary" href={href} target="_blank" rel="noopener noreferrer">{c.linkLabel ?? t("Visit product", "Ürünü ziyaret et")} <ArrowUpRight size={17} aria-hidden="true" /></a>}
+      </div>
+      {p.slug === "inktoear" && <div className="product-art ink-art case-art">
+        <img src={productMedia["inktoear-bilingual"]} width={230} height={500} alt={t("InkToEar translation example", "InkToEar çeviri örneği")} />
+        <img src={productMedia["inktoear-podcast"]} width={230} height={500} alt={t("InkToEar podcast example", "InkToEar podcast örneği")} />
+      </div>}
+    </div>
+    <aside className="evidence-strip">
+      <strong>{proof.level === "limited" ? t("Evidence limited", "Kanıt sınırlı") : proof.level === "public" ? t("Public evidence available", "Açık kanıt mevcut") : t("Source reviewed", "Kaynak incelendi")}</strong>
+      <p>{e.source}. {t("Repository review, not a fresh execution or independent validation.", "Repo incelemesi; yeni test koşusu veya bağımsız doğrulama değildir.")}</p>
+    </aside>
+    <div className="case-body">
+      {sections.map(([name, copy]) => <section key={name}><h2>{name}</h2><p>{copy}</p></section>)}
+      <section className="wide"><h2>{t("System overview", "Sistem özeti")}</h2><div className="pipeline">{c.architecture.split(" → ").map(s => <div key={s}>{s}</div>)}</div><p className="subtle">{t("Conceptual workflow, not production topology.", "Kavramsal iş akışı; üretim topolojisi değildir.")}</p></section>
+      <section className="wide"><h2>{t("Evidence & evaluation", "Kanıt ve değerlendirme")}</h2><p>{e.evidence}</p>{proof.links.length > 0 && <div className="product-links">{proof.links.map(l => <a key={l.url} href={l.url} className="inline-link">{l.label}<ArrowUpRight size={15} aria-hidden="true" /></a>)}</div>}</section>
+      <section className="wide"><h2>{t("Limitations & status", "Sınırlılıklar ve durum")}</h2><p>{e.limits}</p><p className="subtle">{t("Private implementation details and unapproved metrics are intentionally excluded.", "Özel uygulama detayları ve onaylanmamış metrikler özellikle hariç tutulmuştur.")}</p></section>
+    </div>
+  </article>;
 }
