@@ -1,5 +1,5 @@
 export type ProjectTier = "flagship" | "supporting" | "experiment";
-export type Project = { slug:string; title:string; eyebrow:string; tier:ProjectTier; featured?:boolean; problem:string; approach:string; architecture:string; impact:string; technologies:string[]; status?:string; href?:string; linkLabel?:string; accent:"lime"|"cyan"|"violet"|"amber"|"rose"; tr:{eyebrow:string;problem:string;approach:string;architecture:string;impact:string;status:string} };
+export type Project = { slug:string; title:string; eyebrow:string; tier:ProjectTier; featured?:boolean; problem:string; approach:string; architecture:string; impact:string; technologies:string[]; status?:string; href?:string; linkLabel?:string; accent:"lime"|"cyan"|"violet"|"amber"|"rose"; tr:{eyebrow:string;problem:string;approach:string;architecture:string;impact:string;status:string;linkLabel?:string} };
 export const projects: Project[] = [
   {
     "slug": "inktoear",
@@ -7,11 +7,11 @@ export const projects: Project[] = [
     "tier": "flagship",
     "featured": true,
     "eyebrow": "AI reading & listening",
-    "status": "iOS development · release unverified",
+    "status": "iOS · Available on the App Store",
     "problem": "Language barriers and fragmented reading workflows make it difficult to consume long-form content.",
-    "approach": "A mobile experience for importing, reading, translating and listening to content in Turkish.",
+    "approach": "An iPhone app for importing, translating and reading PDFs, EPUBs and articles in 17 languages, with natural audio and two-host podcasts.",
     "architecture": "Content import → text processing → translation → audio generation → mobile playback",
-    "impact": "Shared API and QA checks support a reading and listening workflow; store availability is not verified.",
+    "impact": "Available on the App Store; a shared API and QA checks support multilingual reading and listening.",
     "technologies": [
       "React Native",
       "Expo",
@@ -20,13 +20,16 @@ export const projects: Project[] = [
       "TTS"
     ],
     "accent": "cyan",
+    "href": "https://apps.apple.com/app/id6840424441",
+    "linkLabel": "Download on the App Store",
     "tr": {
       "eyebrow": "Yapay zeka ile okuma ve dinleme",
-      "status": "iOS geliştirme · yayın doğrulanmadı",
+      "linkLabel": "App Store’dan indir",
+      "status": "iOS · App Store’da yayında",
       "problem": "Dil engelleri ve parçalı okuma süreçleri uzun içeriklere erişimi zorlaştırıyor.",
-      "approach": "İçerikleri içe aktarma, okuma, Türkçeye çevirme ve dinleme için mobil deneyim.",
+      "approach": "PDF, EPUB ve makaleleri 17 dilde çevirip okumaya, doğal seslerle dinlemeye ve iki sunuculu podcast oluşturmaya yönelik iPhone uygulaması.",
       "architecture": "İçerik aktarımı → metin işleme → çeviri → ses üretimi → mobil oynatma",
-      "impact": "Ortak API ve kalite kontrolleri okuma ve dinleme akışını destekler; mağaza yayını doğrulanmadı."
+      "impact": "App Store’da yayında; ortak API ve kalite kontrolleri çok dilli okuma ve dinleme akışını destekler."
     }
   },
   {

@@ -10,8 +10,8 @@ export const cases:Record<string,CaseEvidence> = {
       "decision": "Keep ingestion, translation QA and audio orchestration in one API core; reuse it across clients rather than duplicate processing in the mobile app.",
       "tradeoff": "Client-side processing versus a shared server pipeline; faithful translation versus summarization.",
       "evidence": "Translation QA tests check numeric preservation, missing code blocks, math expressions, URLs and suspiciously short output.",
-      "limits": "Repository configuration currently declares version 1.1.0 (build 25). This is not evidence of App Store approval or release. Test cases were inspected, not rerun.",
-      "source": "API architecture, mobile configuration and translation QA test definitions"
+      "limits": "The iPhone app is available on the App Store. Adoption and production performance metrics are not published here; translation QA test cases were inspected, not rerun.",
+      "source": "Public App Store listing, API architecture, mobile configuration and translation QA test definitions"
     },
     "tr": {
       "question": "Diller arasında okuma ve dinleme",
@@ -19,8 +19,8 @@ export const cases:Record<string,CaseEvidence> = {
       "decision": "İçerik aktarımı, çeviri kalite kontrolü ve ses orkestrasyonunu ortak API çekirdeğinde tut; mobilde iş mantığını tekrarlama.",
       "tradeoff": "İstemcide işleme ile ortak sunucu hattı; sadık çeviri ile özetleme.",
       "evidence": "Çeviri testleri sayıları, eksik kod bloklarını, matematik ifadelerini, URL'leri ve şüpheli kısa çıktıları kontrol ediyor.",
-      "limits": "Repo yapılandırması 1.1.0 (build 25) sürümünü gösteriyor; bu App Store onayı veya yayını kanıtlamaz. Test tanımları incelendi, çalıştırılmadı.",
-      "source": "API mimarisi, mobil yapılandırma ve çeviri kalite testleri"
+      "limits": "iPhone uygulaması App Store’da yayında. Kullanım ve üretim performansı metrikleri burada paylaşılmıyor; çeviri test tanımları incelendi, çalıştırılmadı.",
+      "source": "Herkese açık App Store kaydı, API mimarisi, mobil yapılandırma ve çeviri kalite testleri"
     },
     "links": []
   },
