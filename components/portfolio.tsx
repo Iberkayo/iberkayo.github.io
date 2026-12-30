@@ -92,7 +92,7 @@ export function Home() {
         <p className="intro-role">{t("Data Scientist & AI Engineer", "Veri Bilimci ve YZ Mühendisi")}</p>
       </div>
       <div className="intro-note">
-        <p>{t("I work on applied machine learning and build independent products — from statistical models and AI systems to software people can use.", "Uygulamalı makine öğrenmesi üzerine çalışıyor, istatistiksel modellerden yapay zekâ sistemlerine ve insanların kullanabildiği yazılımlara kadar bağımsız ürünler geliştiriyorum.")}</p>
+        <p>{t("I work on applied machine learning and build independent products — from statistical models and AI systems to software people can use.", "Uygulamalı makine öğrenmesi üzerine çalışıyor, istatistiksel modellerden yapay zeka sistemlerine ve insanların kullanabildiği yazılımlara kadar bağımsız ürünler geliştiriyorum.")}</p>
         <div className="intro-links">
           <a className="inline-link" href={github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
           <a className="inline-link" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
@@ -117,7 +117,7 @@ export function Home() {
     <section className="shell editorial-section about-section" id="about">
       <div className="about-copy">
         <h2>{t("About me", "Hakkımda")}</h2>
-        <p>{t("Based in İzmir. My work spans applied machine learning, statistical evaluation and AI product development. I focus on defining the problem, making model assumptions visible, and evaluating results before putting a system into use.", "İzmir’de yaşıyorum. Uygulamalı makine öğrenmesi, istatistiksel değerlendirme ve yapay zekâ ürünü geliştirme alanlarında çalışıyorum. Problemi doğru tanımlamaya, model varsayımlarını görünür kılmaya ve sistemi kullanıma almadan önce sonuçları değerlendirmeye odaklanıyorum.")}</p>
+        <p>{t("Based in İzmir. My work spans applied machine learning, statistical evaluation and AI product development. I focus on defining the problem, making model assumptions visible, and evaluating results before putting a system into use.", "İzmir’de yaşıyorum. Uygulamalı makine öğrenmesi, istatistiksel değerlendirme ve yapay zeka ürünü geliştirme alanlarında çalışıyorum. Problemi doğru tanımlamaya, model varsayımlarını görünür kılmaya ve sistemi kullanıma almadan önce sonuçları değerlendirmeye odaklanıyorum.")}</p>
       </div>
       <div className="skill-list" id="approach">
         {skillGroups.map(([en,tr,stack]) => <div key={en}><h3>{t(en,tr)}</h3><p>{stack}</p></div>)}
@@ -140,7 +140,7 @@ export function Archive() {
     <div className="page-heading">
       <p className="location">{t("Portfolio", "Portföy")}</p>
       <h1>{t("Case studies", "Vaka incelemeleri")}</h1>
-      <p className="lead">{t("Independent products, applied data science and AI research. Private source code and confidential enterprise details are not published here.", "Bağımsız ürünler, uygulamalı veri bilimi ve yapay zekâ araştırmaları. Özel kaynak kodlar ve gizli kurumsal detaylar burada yayınlanmaz.")}</p>
+      <p className="lead">{t("Independent products, applied data science and AI research. Private source code and confidential enterprise details are not published here.", "Bağımsız ürünler, uygulamalı veri bilimi ve yapay zeka araştırmaları. Özel kaynak kodlar ve gizli kurumsal detaylar burada yayınlanmaz.")}</p>
     </div>
     {projectGroups.map(g => <section key={g.key} className="archive-group">
       <div className="section-heading"><h2>{t(g.title,g.tr)}</h2><span>{projects.filter(p => p.tier === g.key).length} {t("projects", "proje")}</span></div>
