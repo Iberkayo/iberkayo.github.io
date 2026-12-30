@@ -1,5 +1,5 @@
 export type ProjectTier = "flagship" | "supporting" | "experiment";
-export type Project = { slug:string; title:string; eyebrow:string; tier:ProjectTier; featured?:boolean; problem:string; approach:string; architecture:string; impact:string; technologies:string[]; status?:string; href?:string; linkLabel?:string; accent:"lime"|"cyan"|"violet"|"amber"|"rose"; tr:{eyebrow:string;problem:string;approach:string;architecture:string;impact:string;status:string;linkLabel?:string} };
+export type Project = { slug:string; title:string; eyebrow:string; tier:ProjectTier; featured?:boolean; problem:string; approach:string; architecture:string; impact:string; technologies:string[]; status?:string; href?:string; linkLabel?:string; accent:"lime"|"cyan"|"violet"|"amber"|"rose"; tr:{eyebrow:string;problem:string;approach:string;architecture:string;impact:string;status:string;linkLabel?:string;href?:string} };
 export const projects: Project[] = [
   {
     "slug": "inktoear",
@@ -20,11 +20,12 @@ export const projects: Project[] = [
       "TTS"
     ],
     "accent": "cyan",
-    "href": "https://apps.apple.com/app/id6840424441",
+    "href": "https://apps.apple.com/us/app/inktoear-translate-pdf-epub/id6840424441",
     "linkLabel": "Download on the App Store",
     "tr": {
       "eyebrow": "Yapay zeka ile okuma ve dinleme",
       "linkLabel": "App Store’dan indir",
+      "href": "https://apps.apple.com/tr/app/inktoear-translate-pdf-epub/id6840424441",
       "status": "iOS · App Store’da yayında",
       "problem": "Dil engelleri ve parçalı okuma süreçleri uzun içeriklere erişimi zorlaştırıyor.",
       "approach": "PDF, EPUB ve makaleleri 17 dilde çevirip okumaya, doğal seslerle dinlemeye ve iki sunuculu podcast oluşturmaya yönelik iPhone uygulaması.",

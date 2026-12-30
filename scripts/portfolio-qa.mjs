@@ -48,7 +48,7 @@ try{
      if(route==="/"||route==="/projects/inktoear/"){
       const storeLink=page.getByRole("link",{name:lang==="en"?"Download on the App Store":"App Store’dan indir",exact:true});
       check(await storeLink.count()===1,route+" "+lang+": expected one App Store CTA");
-      if(await storeLink.count()===1)check(await storeLink.getAttribute("href")==="https://apps.apple.com/app/id6840424441",route+" "+lang+": incorrect App Store URL");
+      if(await storeLink.count()===1)check(await storeLink.getAttribute("href")===(lang==="tr"?"https://apps.apple.com/tr/app/inktoear-translate-pdf-epub/id6840424441":"https://apps.apple.com/us/app/inktoear-translate-pdf-epub/id6840424441"),route+" "+lang+": incorrect App Store URL");
      }
      const links=await page.locator("a[href]").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")));
      for(const href of new Set(links)){
